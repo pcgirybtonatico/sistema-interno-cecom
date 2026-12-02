@@ -18,6 +18,7 @@
       --success: #16a34a;
       --danger: #dc2626;
       --info: #0284c7;
+      --purple: #7c3aed;
     }
 
     * {
@@ -37,42 +38,49 @@
     header {
       background: linear-gradient(135deg, #7c2d12 0%, #9a3412 45%, #1e293b 100%);
       border-bottom: 2px solid var(--accent);
-      padding: 16px;
+      padding: 14px 16px;
       position: sticky;
       top: 0;
       z-index: 20;
     }
 
     .header-inner {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand h1 {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
       letter-spacing: 0.4px;
     }
 
     .brand p {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: #fed7aa;
     }
 
-    .status-pill {
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      display: inline-flex;
+    .header-actions {
+      display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
     }
 
     .dot {
@@ -83,41 +91,104 @@
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 18px auto 0;
       padding: 0 14px;
     }
 
-    .tabs {
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* PANEL CENTRAL */
+    .hub-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .hub-card {
+      background: linear-gradient(160deg, var(--card) 0%, #141e30 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .hub-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .hub-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(234, 88, 12, 0.2);
+      color: #fdba74;
+      border: 1px solid rgba(251, 146, 60, 0.4);
+      margin-bottom: 8px;
+    }
+
+    .hub-card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .hub-card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .hub-subbuttons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .subtabs {
+      display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 16px;
     }
 
-    .tab-btn {
+    .subtab-btn {
       background: var(--card);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 12px 10px;
+      padding: 10px 14px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
-      transition: 0.15s ease;
     }
 
-    .tab-btn.active {
+    .subtab-btn.active {
       background: var(--primary);
       color: #fff;
       border-color: var(--accent);
     }
 
-    .panel {
+    .subpanel {
       display: none;
     }
 
-    .panel.active {
+    .subpanel.active {
       display: block;
     }
 
@@ -192,7 +263,7 @@
     }
 
     textarea {
-      min-height: 88px;
+      min-height: 84px;
       resize: vertical;
     }
 
@@ -213,34 +284,13 @@
       transition: 0.15s ease;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-success {
-      background: var(--success);
-      color: #fff;
-    }
-
-    .btn-info {
-      background: var(--info);
-      color: #fff;
-    }
-
-    .btn-secondary {
-      background: #334155;
-      color: #f8fafc;
-    }
-
-    .btn-small {
-      padding: 7px 11px;
-      font-size: 0.8rem;
-    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-info { background: var(--info); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-secondary { background: #334155; color: #f8fafc; }
+    .btn-small { padding: 7px 11px; font-size: 0.8rem; }
 
     .alert {
       padding: 12px 14px;
@@ -250,16 +300,12 @@
       display: none;
     }
 
-    .alert.show {
-      display: block;
-    }
-
+    .alert.show { display: block; }
     .alert-ok {
       background: rgba(22, 163, 74, 0.2);
       border: 1px solid #22c55e;
       color: #bbf7d0;
     }
-
     .alert-err {
       background: rgba(220, 38, 38, 0.2);
       border: 1px solid #ef4444;
@@ -281,7 +327,7 @@
       border: 1px solid var(--border);
     }
 
-    .service-item {
+    .item-box {
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -289,7 +335,7 @@
       margin-bottom: 10px;
     }
 
-    .service-top {
+    .item-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -303,35 +349,43 @@
       border-radius: 999px;
       font-size: 0.74rem;
       font-weight: 700;
+      display: inline-block;
     }
 
-    .badge-rojo {
-      background: rgba(220, 38, 38, 0.25);
-      color: #fca5a5;
-      border: 1px solid #ef4444;
+    .badge-rojo { background: rgba(220, 38, 38, 0.25); color: #fca5a5; border: 1px solid #ef4444; }
+    .badge-azul { background: rgba(2, 132, 199, 0.25); color: #7dd3fc; border: 1px solid #38bdf8; }
+    .badge-ok { background: rgba(22, 163, 74, 0.25); color: #86efac; border: 1px solid #22c55e; }
+    .badge-warn { background: rgba(245, 158, 11, 0.25); color: #fde68a; border: 1px solid #f59e0b; }
+    .badge-alta { background: rgba(220, 38, 38, 0.35); color: #fecaca; border: 1px solid #f87171; }
+
+    .muted { color: var(--muted); font-size: 0.84rem; }
+
+    .pizarron-board {
+      background: #0b1324;
+      border: 2px dashed #38bdf8;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
     }
 
-    .badge-azul {
-      background: rgba(2, 132, 199, 0.25);
-      color: #7dd3fc;
-      border: 1px solid #38bdf8;
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
-    .badge-ok {
-      background: rgba(22, 163, 74, 0.25);
-      color: #86efac;
-      border: 1px solid #22c55e;
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
     }
 
-    .badge-warn {
-      background: rgba(245, 158, 11, 0.25);
-      color: #fde68a;
-      border: 1px solid #f59e0b;
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 0.84rem;
+    .kpi-card strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--accent);
     }
 
     a.doc-link {
@@ -343,7 +397,7 @@
     .loading-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(15, 23, 42, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
@@ -352,13 +406,11 @@
       font-size: 1rem;
     }
 
-    .loading-overlay.show {
-      display: flex;
-    }
+    .loading-overlay.show { display: flex; }
   </style>
 </head>
 <body>
-  <div id="loading" class="loading-overlay">Procesando en CECOM...</div>
+  <div id="loading" class="loading-overlay">Sincronizando con CECOM...</div>
 
   <header>
     <div class="header-inner">
@@ -366,9 +418,12 @@
         <h1>CECOM — CENTRO DE COMANDO</h1>
         <p>Prehospitalaria · Rescate · Bomberos | CMPC-GIRyBT Tonatico</p>
       </div>
-      <div class="status-pill">
-        <span class="dot"></span>
-        <span id="syncStatus">Conectado a API CECOM</span>
+      <div class="header-actions">
+        <button type="button" class="btn-secondary btn-small" id="btnInicioHeader" style="display:none;">← Panel Central</button>
+        <div class="status-pill">
+          <span class="dot"></span>
+          <span id="syncStatus">Conectado a CECOM</span>
+        </div>
       </div>
     </div>
   </header>
@@ -376,233 +431,583 @@
   <div class="container">
     <div id="alertBox" class="alert"></div>
 
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="tab-captura">1. Captura Servicio</button>
-      <button class="tab-btn" data-tab="tab-cabina">2. Corte Radio Operador</button>
-      <button class="tab-btn" data-tab="tab-revision">3. Revisión y Validación</button>
-    </div>
-
-    <!-- TAB 1: CAPTURA OPERATIVA / CABINA -->
-    <section id="tab-captura" class="panel active">
-      <form id="formServicio" class="card">
-        <div class="card-title">
-          <span>Registro de Servicio Operativo</span>
-          <button type="button" class="btn-secondary btn-small" id="btnLimpiarForm">Nuevo / Limpiar</button>
+    <!-- ========================================================= -->
+    <!-- VISTA 0: PANEL CENTRAL (HUB PRINCIPAL)                    -->
+    <!-- ========================================================= -->
+    <section id="view-hub" class="view active">
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <strong id="kpiConsignas">0</strong>
+          <span class="muted">Consignas pendientes activas</span>
         </div>
-
-        <input type="hidden" id="srv_id_servicio" />
-
-        <div class="grid-3">
-          <div class="field">
-            <label for="srv_fecha">Fecha <span class="req">*</span></label>
-            <input type="date" id="srv_fecha" required />
-          </div>
-
-          <div class="field">
-            <label for="srv_turno">Turno <span class="req">*</span></label>
-            <select id="srv_turno" required>
-              <option value="Turno Rojo">Turno Rojo</option>
-              <option value="Turno Azul">Turno Azul</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="srv_area">Rama / Sección CECOM <span class="req">*</span></label>
-            <select id="srv_area" required>
-              <option value="Prehospitalaria">Atención Prehospitalaria</option>
-              <option value="Rescate">Rescate</option>
-              <option value="Bomberos">Bomberos</option>
-            </select>
-          </div>
+        <div class="kpi-card">
+          <strong id="kpiProgramados">0</strong>
+          <span class="muted">Servicios en pizarrón hoy/próximos</span>
         </div>
+        <div class="kpi-card">
+          <strong id="kpiServiciosHoy">0</strong>
+          <span class="muted">Servicios atendidos hoy</span>
+        </div>
+        <div class="kpi-card">
+          <strong id="kpiPorValidar">0</strong>
+          <span class="muted">Partes pendientes de validar</span>
+        </div>
+      </div>
 
-        <div class="grid-2">
-          <div class="field">
-            <label for="srv_tipo">Tipo específico de servicio <span class="req">*</span></label>
-            <input type="text" id="srv_tipo" placeholder="Ej. Urgencia médica, Incendio pastizal, Rescate..." required />
+      <div class="hub-grid">
+        <!-- BLOQUE 1: CAMBIO DE TURNO -->
+        <div class="hub-card">
+          <div>
+            <span class="hub-tag">Relevo de Guardia · Turno Rojo / Azul</span>
+            <h2>Cambio de Turno</h2>
+            <p>Entrega-recepción operativa entre guardias, seguimiento automático de consignas pendientes y pizarrón digital de servicios programados.</p>
           </div>
-
-          <div class="field">
-            <label for="srv_estatus">Estado del registro <span class="req">*</span></label>
-            <select id="srv_estatus">
-              <option value="COMPLETO">COMPLETO (Listo para parte)</option>
-              <option value="EN_PROCESO">EN_PROCESO (Unidad en servicio / pendiente cierre)</option>
-            </select>
+          <div class="hub-subbuttons">
+            <button type="button" class="btn-primary" onclick="abrirModulo('view-cambio', 'sub-unidades')">1. Entrega de Unidades</button>
+            <button type="button" class="btn-secondary" onclick="abrirModulo('view-cambio', 'sub-instalaciones')">2. Entrega de Instalaciones</button>
+            <button type="button" class="btn-info" onclick="abrirModulo('view-cambio', 'sub-consignas')">3. Consignas Pendientes y Pizarrón Programados</button>
           </div>
         </div>
 
-        <div class="card" style="background: var(--card-2); margin-top: 6px;">
-          <div class="card-title" style="font-size: 0.92rem;">Cronometría del Servicio</div>
-          <div class="grid-4">
-            <div class="field">
-              <label for="srv_h_llamada">Hora llamada</label>
-              <input type="time" id="srv_h_llamada" />
-            </div>
-            <div class="field">
-              <label for="srv_h_salida">Hora salida</label>
-              <input type="time" id="srv_h_salida" />
-            </div>
-            <div class="field">
-              <label for="srv_h_llegada">Hora llegada al lugar</label>
-              <input type="time" id="srv_h_llegada" />
-            </div>
-            <div class="field">
-              <label for="srv_h_retorno">Hora retorno a base</label>
-              <input type="time" id="srv_h_retorno" />
-            </div>
+        <!-- BLOQUE 2: CENTRO DE COMANDO -->
+        <div class="hub-card">
+          <div>
+            <span class="hub-tag">Operación · Cabina · Parte Oficial</span>
+            <h2>Centro de Comando</h2>
+            <p>Concentración de cabina del Radio Operador, captura detallada de servicios con cronometría y evidencias, y validación final de Reina García.</p>
+          </div>
+          <div class="hub-subbuttons">
+            <button type="button" class="btn-success" onclick="abrirModulo('view-comando', 'sub-captura')">1. Capturista de Parte de Novedades</button>
+            <button type="button" class="btn-purple" onclick="abrirModulo('view-comando', 'sub-radio')">2. Radio Operador (Corte y Estado de Fuerza)</button>
+            <button type="button" class="btn-secondary" onclick="abrirModulo('view-comando', 'sub-validacion')">3. Revisión y Validación Oficial (Reina García)</button>
           </div>
         </div>
+      </div>
 
-        <div class="card" style="background: var(--card-2);">
-          <div class="card-title" style="font-size: 0.92rem;">Datos del Lugar y Quien Reporta</div>
-          <div class="grid-2">
+      <!-- VISTA RÁPIDA EN INICIO DE CONSIGNAS PENDIENTES Y PIZARRÓN -->
+      <div class="grid-2" style="margin-top: 18px;">
+        <div class="card">
+          <div class="card-title">
+            <span>Consignas Pendientes Vigentes (Pasan entre turnos)</span>
+            <button type="button" class="btn-secondary btn-small" onclick="abrirModulo('view-cambio', 'sub-consignas')">Gestionar</button>
+          </div>
+          <div id="hubConsignasPreview"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Pizarrón Digital: Servicios Programados</span>
+            <button type="button" class="btn-secondary btn-small" onclick="abrirModulo('view-cambio', 'sub-consignas')">Agendar / Editar</button>
+          </div>
+          <div id="hubProgramadosPreview"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VISTA 1: MÓDULO CAMBIO DE TURNO                           -->
+    <!-- ========================================================= -->
+    <section id="view-cambio" class="view">
+      <div class="subtabs">
+        <button type="button" class="subtab-btn active" data-sub="sub-unidades">Entrega de Unidades</button>
+        <button type="button" class="subtab-btn" data-sub="sub-instalaciones">Entrega de Instalaciones</button>
+        <button type="button" class="subtab-btn" data-sub="sub-consignas">Consignas y Pizarrón Programados</button>
+      </div>
+
+      <!-- SUB 1.1: ENTREGA DE UNIDADES -->
+      <div id="sub-unidades" class="subpanel active">
+        <form id="formUnidades" class="card">
+          <div class="card-title"><span>Entrega de Unidades (Relevo de Guardia)</span></div>
+          <div class="grid-3">
             <div class="field">
-              <label for="srv_ubicacion">Lugar / Comunidad / Referencia <span class="req">*</span></label>
-              <input type="text" id="srv_ubicacion" placeholder="Ej. Barrio Santa María, La Vega, El Terrero, Carretera..." required />
+              <label for="uni_fecha">Fecha <span class="req">*</span></label>
+              <input type="date" id="uni_fecha" required />
             </div>
             <div class="field">
-              <label for="srv_medio">Medio de reporte</label>
-              <select id="srv_medio">
-                <option value="Línea directa / Cabina">Línea directa / Cabina</option>
-                <option value="WhatsApp / Radio">WhatsApp / Radio</option>
-                <option value="C4 / 911">C4 / 911</option>
-                <option value="Reporte directo en base">Reporte directo en base</option>
+              <label for="uni_saliente">Turno que entrega <span class="req">*</span></label>
+              <select id="uni_saliente">
+                <option value="Turno Rojo">Turno Rojo</option>
+                <option value="Turno Azul">Turno Azul</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="uni_entrante">Turno que recibe <span class="req">*</span></label>
+              <select id="uni_entrante">
+                <option value="Turno Azul">Turno Azul</option>
+                <option value="Turno Rojo">Turno Rojo</option>
               </select>
             </div>
           </div>
 
           <div class="grid-2">
             <div class="field">
-              <label for="srv_quien_reporta">Quien reportó</label>
-              <input type="text" id="srv_quien_reporta" placeholder="Nombre o 'No proporcionó'" />
+              <label for="uni_nombre">Unidad / Ambulancia / Motobomba <span class="req">*</span></label>
+              <input type="text" id="uni_nombre" placeholder="Ej. Ambulancia, Unidad Operativa, Motobomba..." required />
             </div>
             <div class="field">
-              <label for="srv_telefono">Número de contacto</label>
-              <input type="text" id="srv_telefono" placeholder="Teléfono o 'No proporcionó'" />
+              <label for="uni_combustible">Combustible, kilometraje y estado general <span class="req">*</span></label>
+              <input type="text" id="uni_combustible" placeholder="Ej. 3/4 tanque, Km 45,200, sin testigos encendidos" required />
             </div>
           </div>
 
-          <div class="field">
-            <label for="srv_motivo">Qué reportó (Motivo inicial) <span class="req">*</span></label>
-            <input type="text" id="srv_motivo" placeholder="Resumen breve del reporte inicial" required />
-          </div>
-        </div>
-
-        <div class="card" style="background: var(--card-2);">
-          <div class="card-title" style="font-size: 0.92rem;">Unidad, Personal y Narración del Servicio</div>
           <div class="grid-2">
             <div class="field">
-              <label for="srv_unidad">Unidad y personal asignado</label>
-              <input type="text" id="srv_unidad" placeholder="Ej. Ambulancia / Unidad / Elementos en guardia" />
+              <label for="uni_entrega">Quien entrega <span class="req">*</span></label>
+              <input type="text" id="uni_entrega" placeholder="Nombre del operador saliente" required />
             </div>
             <div class="field">
-              <label for="srv_capturo">Capturó (Operativo / Radio Operador)</label>
-              <input type="text" id="srv_capturo" placeholder="Nombre de quien captura" />
+              <label for="uni_recibe">Quien recibe <span class="req">*</span></label>
+              <input type="text" id="uni_recibe" placeholder="Nombre del operador entrante" required />
             </div>
           </div>
 
           <div class="field">
-            <label for="srv_paciente">Datos de atención / lesionados / afectaciones (si aplica)</label>
-            <input type="text" id="srv_paciente" placeholder="Edad, valoración inicial, traslado, daños o apoyo de otras instancias" />
+            <label for="uni_detalle">Inventario de equipo, herramienta, oxígeno o novedades mecánicas <span class="req">*</span></label>
+            <textarea id="uni_detalle" placeholder="Detalla equipo médico/rescate/bomberos abordo, faltantes o fallas detectadas..." required></textarea>
           </div>
 
           <div class="field">
-            <label for="srv_narracion">Narración del servicio <span class="req">*</span></label>
-            <textarea id="srv_narracion" placeholder="Describe qué se encontró en el sitio, maniobras/acciones realizadas y cierre del servicio..." required></textarea>
+            <label for="uni_fotos">Fotos de respaldo (opcional)</label>
+            <input type="file" id="uni_fotos" accept="image/*" multiple />
+            <div id="uniPreview" class="preview-grid"></div>
           </div>
-        </div>
 
-        <div class="card" style="background: var(--card-2);">
-          <div class="card-title" style="font-size: 0.92rem;">Evidencias Fotográficas</div>
+          <button type="submit" class="btn-primary">Registrar Entrega de Unidad</button>
+        </form>
+
+        <div class="card">
+          <div class="card-title"><span>Historial Reciente de Entrega de Unidades</span></div>
+          <div id="listaUnidades"></div>
+        </div>
+      </div>
+
+      <!-- SUB 1.2: ENTREGA DE INSTALACIONES -->
+      <div id="sub-instalaciones" class="subpanel">
+        <form id="formInstalaciones" class="card">
+          <div class="card-title"><span>Entrega de Instalaciones (Base CMPC-GIRyBT)</span></div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="ins_fecha">Fecha <span class="req">*</span></label>
+              <input type="date" id="ins_fecha" required />
+            </div>
+            <div class="field">
+              <label for="ins_saliente">Turno que entrega <span class="req">*</span></label>
+              <select id="ins_saliente">
+                <option value="Turno Rojo">Turno Rojo</option>
+                <option value="Turno Azul">Turno Azul</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ins_entrante">Turno que recibe <span class="req">*</span></label>
+              <select id="ins_entrante">
+                <option value="Turno Azul">Turno Azul</option>
+                <option value="Turno Rojo">Turno Rojo</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="ins_area">Área / Base entregada <span class="req">*</span></label>
+              <input type="text" id="ins_area" value="Base Central CMPC-GIRyBT Barrio Santa María Sur" required />
+            </div>
+            <div class="field">
+              <label for="ins_estado">Estado de limpieza, servicios y equipo de cabina <span class="req">*</span></label>
+              <input type="text" id="ins_estado" placeholder="Ej. Limpia, radio base operando, agua/luz sin novedad" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="ins_entrega">Quien entrega <span class="req">*</span></label>
+              <input type="text" id="ins_entrega" required />
+            </div>
+            <div class="field">
+              <label for="ins_recibe">Quien recibe <span class="req">*</span></label>
+              <input type="text" id="ins_recibe" required />
+            </div>
+          </div>
+
           <div class="field">
-            <label for="srv_fotos">Seleccionar fotos (se suben automáticamente a Drive)</label>
-            <input type="file" id="srv_fotos" accept="image/*" multiple />
+            <label for="ins_detalle">Novedades de inmueble, bodega, radios o mobiliario <span class="req">*</span></label>
+            <textarea id="ins_detalle" placeholder="Observaciones de entrega de instalaciones..." required></textarea>
           </div>
-          <div id="fotosPreview" class="preview-grid"></div>
-        </div>
 
-        <div class="btn-row">
-          <button type="submit" class="btn-primary">Guardar Servicio en CECOM</button>
+          <div class="field">
+            <label for="ins_fotos">Fotos de instalaciones (opcional)</label>
+            <input type="file" id="ins_fotos" accept="image/*" multiple />
+            <div id="insPreview" class="preview-grid"></div>
+          </div>
+
+          <button type="submit" class="btn-primary">Registrar Entrega de Instalaciones</button>
+        </form>
+
+        <div class="card">
+          <div class="card-title"><span>Historial Reciente de Entrega de Instalaciones</span></div>
+          <div id="listaInstalaciones"></div>
         </div>
-      </form>
+      </div>
+
+      <!-- SUB 1.3: CONSIGNAS PENDIENTES + PIZARRÓN SERVICIOS PROGRAMADOS -->
+      <div id="sub-consignas" class="subpanel">
+        <div class="grid-2">
+          <!-- COLUMNA IZQUIERDA: CONSIGNAS ENTRE TURNOS -->
+          <div>
+            <form id="formConsigna" class="card">
+              <div class="card-title"><span>Nueva Consigna para Siguiente Turno</span></div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="con_fecha">Fecha</label>
+                  <input type="date" id="con_fecha" required />
+                </div>
+                <div class="field">
+                  <label for="con_prioridad">Prioridad</label>
+                  <select id="con_prioridad">
+                    <option value="Normal">Normal</option>
+                    <option value="Alta">Alta / Urgente</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="con_saliente">Deja la consigna (Turno)</label>
+                  <select id="con_saliente">
+                    <option value="Turno Rojo">Turno Rojo</option>
+                    <option value="Turno Azul">Turno Azul</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="con_entrega">Responsable que deja</label>
+                  <input type="text" id="con_entrega" placeholder="Nombre" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="con_detalle">Detalle de la consigna pendiente <span class="req">*</span></label>
+                <textarea id="con_detalle" placeholder="Seguimiento pendiente que debe ver el turno entrante hasta resolverse..." required></textarea>
+              </div>
+              <button type="submit" class="btn-info">Guardar Consigna Pendiente</button>
+            </form>
+
+            <div class="card">
+              <div class="card-title">
+                <span>Consignas Pendientes (Visibles turno tras turno)</span>
+              </div>
+              <div id="listaConsignasPendientes"></div>
+            </div>
+          </div>
+
+          <!-- COLUMNA DERECHA: PIZARRÓN DIGITAL DE SERVICIOS PROGRAMADOS -->
+          <div>
+            <form id="formProgramado" class="card pizarron-board">
+              <div class="card-title">
+                <span>Pizarrón Digital — Agendar / Editar Servicio Programado</span>
+                <button type="button" class="btn-secondary btn-small" id="btnLimpiarProg">Limpiar</button>
+              </div>
+              <input type="hidden" id="prg_id" />
+
+              <div class="grid-3">
+                <div class="field">
+                  <label for="prg_fecha">Fecha programada <span class="req">*</span></label>
+                  <input type="date" id="prg_fecha" required />
+                </div>
+                <div class="field">
+                  <label for="prg_hora">Hora <span class="req">*</span></label>
+                  <input type="time" id="prg_hora" required />
+                </div>
+                <div class="field">
+                  <label for="prg_turno">Turno que cubre</label>
+                  <select id="prg_turno">
+                    <option value="Turno Rojo">Turno Rojo</option>
+                    <option value="Turno Azul">Turno Azul</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="prg_area">Área CECOM</label>
+                  <select id="prg_area">
+                    <option value="Prehospitalaria">Prehospitalaria (Traslado / Cobertura)</option>
+                    <option value="Rescate">Rescate</option>
+                    <option value="Bomberos">Bomberos (Suministro / Inspección / Apoyo)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="prg_estatus">Estatus en pizarrón</label>
+                  <select id="prg_estatus">
+                    <option value="PROGRAMADO">PROGRAMADO</option>
+                    <option value="EN_RUTA">EN RUTA / EN CURSO</option>
+                    <option value="REALIZADO">REALIZADO</option>
+                    <option value="REPROGRAMADO">REPROGRAMADO</option>
+                    <option value="CANCELADO">CANCELADO</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="prg_tipo">Servicio / Actividad programada <span class="req">*</span></label>
+                  <input type="text" id="prg_tipo" placeholder="Ej. Traslado programado, cobertura evento, poda/riesgo..." required />
+                </div>
+                <div class="field">
+                  <label for="prg_lugar">Lugar / Origen - Destino <span class="req">*</span></label>
+                  <input type="text" id="prg_lugar" placeholder="Ej. Tonatico → Hospital Ixtapan / Centro" required />
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="prg_solicitante">Solicitante y teléfono</label>
+                  <input type="text" id="prg_solicitante" placeholder="Nombre / contacto" />
+                </div>
+                <div class="field">
+                  <label for="prg_unidad">Unidad asignada</label>
+                  <input type="text" id="prg_unidad" placeholder="Unidad / Operador" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="prg_obs">Indicaciones / Observaciones</label>
+                <input type="text" id="prg_obs" placeholder="Notas del pizarrón" />
+              </div>
+
+              <button type="submit" class="btn-primary">Guardar en Pizarrón</button>
+            </form>
+
+            <div class="card">
+              <div class="card-title"><span>Servicios Programados Activos en Pizarrón</span></div>
+              <div id="listaProgramados"></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- TAB 2: CORTE DEL RADIO OPERADOR -->
-    <section id="tab-cabina" class="panel">
-      <div class="card">
-        <div class="card-title">
-          <span>Concentración y Cierre de Turno (Radio Operador)</span>
-          <button type="button" class="btn-secondary btn-small" id="btnRefrescarCabina">Actualizar lista</button>
-        </div>
+    <!-- ========================================================= -->
+    <!-- VISTA 2: MÓDULO CENTRO DE COMANDO                         -->
+    <!-- ========================================================= -->
+    <section id="view-comando" class="view">
+      <div class="subtabs">
+        <button type="button" class="subtab-btn active" data-sub="sub-captura">Capturista Parte de Novedades</button>
+        <button type="button" class="subtab-btn" data-sub="sub-radio">Radio Operador (Corte Turno)</button>
+        <button type="button" class="subtab-btn" data-sub="sub-validacion">Revisión y Validación (Reina García)</button>
+      </div>
 
-        <div class="grid-3">
-          <div class="field">
-            <label for="cab_fecha">Fecha del corte</label>
-            <input type="date" id="cab_fecha" />
+      <!-- SUB 2.1: CAPTURISTA PARTE DE NOVEDADES -->
+      <div id="sub-captura" class="subpanel active">
+        <form id="formServicio" class="card">
+          <div class="card-title">
+            <span>Capturista de Parte de Novedades — Registro de Servicio</span>
+            <button type="button" class="btn-secondary btn-small" id="btnLimpiarForm">Nuevo / Limpiar</button>
           </div>
-          <div class="field">
-            <label for="cab_turno">Turno</label>
-            <select id="cab_turno">
-              <option value="Turno Rojo">Turno Rojo</option>
-              <option value="Turno Azul">Turno Azul</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="cab_operador">Radio Operador en turno</label>
-            <input type="text" id="cab_operador" placeholder="Nombre del Radio Operador" />
-          </div>
-        </div>
 
-        <div class="field">
-          <label for="cab_estado_fuerza">Estado de fuerza general del turno</label>
-          <textarea id="cab_estado_fuerza" placeholder="Unidades operativas, ambulancias, equipo de rescate/bomberos y personal de guardia..."></textarea>
-        </div>
+          <input type="hidden" id="srv_id_servicio" />
 
-        <div class="btn-row">
+          <div class="grid-3">
+            <div class="field">
+              <label for="srv_fecha">Fecha <span class="req">*</span></label>
+              <input type="date" id="srv_fecha" required />
+            </div>
+            <div class="field">
+              <label for="srv_turno">Turno <span class="req">*</span></label>
+              <select id="srv_turno" required>
+                <option value="Turno Rojo">Turno Rojo</option>
+                <option value="Turno Azul">Turno Azul</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="srv_area">Sección CECOM <span class="req">*</span></label>
+              <select id="srv_area" required>
+                <option value="Prehospitalaria">Atención Prehospitalaria</option>
+                <option value="Rescate">Rescate</option>
+                <option value="Bomberos">Bomberos</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="srv_tipo">Tipo específico de servicio <span class="req">*</span></label>
+              <input type="text" id="srv_tipo" placeholder="Ej. Urgencia médica, Incendio pastizal, Rescate..." required />
+            </div>
+            <div class="field">
+              <label for="srv_estatus">Estado del registro <span class="req">*</span></label>
+              <select id="srv_estatus">
+                <option value="COMPLETO">COMPLETO (Listo para parte)</option>
+                <option value="EN_PROCESO">EN_PROCESO (Unidad en servicio / pendiente cierre)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card" style="background: var(--card-2); margin-top: 6px;">
+            <div class="card-title" style="font-size: 0.92rem;">1. Cronometría del Servicio</div>
+            <div class="grid-4">
+              <div class="field">
+                <label for="srv_h_llamada">Hora llamada</label>
+                <input type="time" id="srv_h_llamada" />
+              </div>
+              <div class="field">
+                <label for="srv_h_salida">Hora salida</label>
+                <input type="time" id="srv_h_salida" />
+              </div>
+              <div class="field">
+                <label for="srv_h_llegada">Hora llegada al lugar</label>
+                <input type="time" id="srv_h_llegada" />
+              </div>
+              <div class="field">
+                <label for="srv_h_retorno">Hora retorno a base</label>
+                <input type="time" id="srv_h_retorno" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="background: var(--card-2);">
+            <div class="card-title" style="font-size: 0.92rem;">2. Datos del Lugar y Quien Reporta</div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="srv_ubicacion">Lugar / Comunidad / Referencia <span class="req">*</span></label>
+                <input type="text" id="srv_ubicacion" placeholder="Ej. Barrio Santa María, La Vega, El Terrero, Carretera..." required />
+              </div>
+              <div class="field">
+                <label for="srv_medio">Medio de reporte</label>
+                <select id="srv_medio">
+                  <option value="Línea directa / Cabina">Línea directa / Cabina</option>
+                  <option value="WhatsApp / Radio">WhatsApp / Radio</option>
+                  <option value="C4 / 911">C4 / 911</option>
+                  <option value="Reporte directo en base">Reporte directo en base</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="srv_quien_reporta">Quien reportó</label>
+                <input type="text" id="srv_quien_reporta" placeholder="Nombre o 'No proporcionó'" />
+              </div>
+              <div class="field">
+                <label for="srv_telefono">Número de contacto</label>
+                <input type="text" id="srv_telefono" placeholder="Teléfono o 'No proporcionó'" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="srv_motivo">Qué reportó (Motivo inicial) <span class="req">*</span></label>
+              <input type="text" id="srv_motivo" placeholder="Resumen breve del reporte inicial" required />
+            </div>
+          </div>
+
+          <div class="card" style="background: var(--card-2);">
+            <div class="card-title" style="font-size: 0.92rem;">3. Unidad, Personal y Narración del Servicio</div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="srv_unidad">Unidad y personal asignado</label>
+                <input type="text" id="srv_unidad" placeholder="Ej. Ambulancia / Unidad / Elementos en guardia" />
+              </div>
+              <div class="field">
+                <label for="srv_capturo">Capturó (Capturista / Operativo)</label>
+                <input type="text" id="srv_capturo" placeholder="Nombre de quien captura" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="srv_paciente">Datos de atención / lesionados / afectaciones (si aplica)</label>
+              <input type="text" id="srv_paciente" placeholder="Edad, valoración inicial, traslado, daños o apoyo de otras instancias" />
+            </div>
+
+            <div class="field">
+              <label for="srv_narracion">Narración del servicio <span class="req">*</span></label>
+              <textarea id="srv_narracion" placeholder="Describe qué se encontró en el sitio, maniobras/acciones realizadas y cierre del servicio..." required></textarea>
+            </div>
+          </div>
+
+          <div class="card" style="background: var(--card-2);">
+            <div class="card-title" style="font-size: 0.92rem;">4. Evidencias Fotográficas</div>
+            <div class="field">
+              <label for="srv_fotos">Seleccionar fotos (se suben automáticamente a Drive)</label>
+              <input type="file" id="srv_fotos" accept="image/*" multiple />
+            </div>
+            <div id="fotosPreview" class="preview-grid"></div>
+          </div>
+
+          <button type="submit" class="btn-primary">Guardar Servicio en Parte de Novedades</button>
+        </form>
+      </div>
+
+      <!-- SUB 2.2: RADIO OPERADOR -->
+      <div id="sub-radio" class="subpanel">
+        <div class="card">
+          <div class="card-title">
+            <span>Radio Operador — Concentración y Cierre de Guardia</span>
+            <button type="button" class="btn-secondary btn-small" id="btnRefrescarCabina">Actualizar</button>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="cab_fecha">Fecha del corte</label>
+              <input type="date" id="cab_fecha" />
+            </div>
+            <div class="field">
+              <label for="cab_turno">Turno</label>
+              <select id="cab_turno">
+                <option value="Turno Rojo">Turno Rojo</option>
+                <option value="Turno Azul">Turno Azul</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cab_operador">Radio Operador en turno</label>
+              <input type="text" id="cab_operador" placeholder="Nombre del Radio Operador" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cab_estado_fuerza">Estado de fuerza general del turno</label>
+            <textarea id="cab_estado_fuerza" placeholder="Unidades operativas, ambulancias, equipo de rescate/bomberos y personal de guardia..."></textarea>
+          </div>
+
           <button type="button" class="btn-success" id="btnEnviarRevision">Enviar Corte a Revisión</button>
         </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Servicios Concentrados en el Turno</span>
+            <span id="cabContador" class="muted">0 servicios</span>
+          </div>
+          <div id="listaServiciosCabina"></div>
+        </div>
       </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span>Servicios del Turno Seleccionado</span>
-          <span id="cabContador" class="muted">0 servicios</span>
-        </div>
-        <div id="listaServiciosCabina"></div>
-      </div>
-    </section>
-
-    <!-- TAB 3: REVISIÓN Y VALIDACIÓN -->
-    <section id="tab-revision" class="panel">
-      <div class="card">
-        <div class="card-title">
-          <span>Bandeja de Revisión y Validación de Parte</span>
-          <button type="button" class="btn-secondary btn-small" id="btnRefrescarRevision">Actualizar bandeja</button>
-        </div>
-
-        <div class="grid-2">
-          <div class="field">
-            <label for="rev_parte_select">Seleccionar corte pendiente o registrado</label>
-            <select id="rev_parte_select"></select>
+      <!-- SUB 2.3: REVISIÓN Y VALIDACIÓN OFICIAL -->
+      <div id="sub-validacion" class="subpanel">
+        <div class="card">
+          <div class="card-title">
+            <span>Bandeja de Revisión y Validación Oficial (Reina García)</span>
+            <button type="button" class="btn-secondary btn-small" id="btnRefrescarRevision">Actualizar bandeja</button>
           </div>
-          <div class="field">
-            <label for="rev_reviso_nombre">Validado por</label>
-            <input type="text" id="rev_reviso_nombre" value="Reina García" />
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="rev_parte_select">Seleccionar corte del turno</label>
+              <select id="rev_parte_select"></select>
+            </div>
+            <div class="field">
+              <label for="rev_reviso_nombre">Validado por</label>
+              <input type="text" id="rev_reviso_nombre" value="Reina García" />
+            </div>
           </div>
+
+          <div class="field">
+            <label for="rev_estado_fuerza">Revisar / ajustar Estado de Fuerza</label>
+            <textarea id="rev_estado_fuerza"></textarea>
+          </div>
+
+          <div id="revServiciosList"></div>
+
+          <div class="btn-row" style="margin-top: 14px;">
+            <button type="button" class="btn-info" id="btnValidarParte">Validar y Generar Parte Oficial en Drive</button>
+          </div>
+
+          <div id="revResultadoDoc" style="margin-top: 12px;"></div>
         </div>
-
-        <div class="field">
-          <label for="rev_estado_fuerza">Ajustar Estado de Fuerza antes de validar</label>
-          <textarea id="rev_estado_fuerza"></textarea>
-        </div>
-
-        <div id="revServiciosList"></div>
-
-        <div class="btn-row" style="margin-top: 14px;">
-          <button type="button" class="btn-info" id="btnValidarParte">Validar y Generar Parte Oficial</button>
-        </div>
-
-        <div id="revResultadoDoc" style="margin-top: 12px;"></div>
       </div>
     </section>
   </div>
@@ -613,7 +1018,11 @@
     let state = {
       partes: [],
       servicios: [],
-      fotosPreparadas: []
+      cambio_turno: [],
+      programados: [],
+      fotosServicio: [],
+      fotosUnidades: [],
+      fotosInstalaciones: []
     };
 
     const hoyISO = () => {
@@ -639,19 +1048,38 @@
       box.textContent = '';
     }
 
-    // Tabs
-    document.querySelectorAll('.tab-btn').forEach(btn => {
+    function abrirModulo(viewId, subPanelId) {
+      clearAlert();
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const targetView = document.getElementById(viewId);
+      targetView.classList.add('active');
+
+      const isHub = viewId === 'view-hub';
+      document.getElementById('btnInicioHeader').style.display = isHub ? 'none' : 'inline-block';
+
+      if (subPanelId) {
+        targetView.querySelectorAll('.subtab-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.sub === subPanelId);
+        });
+        targetView.querySelectorAll('.subpanel').forEach(p => {
+          p.classList.toggle('active', p.id === subPanelId);
+        });
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('btnInicioHeader').addEventListener('click', () => abrirModulo('view-hub'));
+
+    document.querySelectorAll('.subtab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        const parentView = btn.closest('.view');
+        parentView.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
+        parentView.querySelectorAll('.subpanel').forEach(p => p.classList.remove('active'));
         btn.classList.add('active');
-        document.getElementById(btn.dataset.tab).classList.add('active');
-        if (btn.dataset.tab === 'tab-cabina') renderCabina();
-        if (btn.dataset.tab === 'tab-revision') renderRevision();
+        document.getElementById(btn.dataset.sub).classList.add('active');
       });
     });
 
-    // Compresión ligera de imagen antes de enviar a Apps Script
     function compressImageFile(file, maxWidth = 1280, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -664,11 +1092,10 @@
             canvas.height = Math.round(img.height * scale);
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            const dataUrl = canvas.toDataURL('image/jpeg', quality);
             resolve({
               name: file.name.replace(/\.[^/.]+$/, '') + '.jpg',
               mimeType: 'image/jpeg',
-              base64: dataUrl
+              base64: canvas.toDataURL('image/jpeg', quality)
             });
           };
           img.onerror = reject;
@@ -679,20 +1106,25 @@
       });
     }
 
-    document.getElementById('srv_fotos').addEventListener('change', async e => {
-      const files = Array.from(e.target.files || []);
-      const preview = document.getElementById('fotosPreview');
-      preview.innerHTML = '';
-      state.fotosPreparadas = [];
+    function bindPhotoInput(inputId, previewId, stateKey) {
+      document.getElementById(inputId).addEventListener('change', async e => {
+        const files = Array.from(e.target.files || []);
+        const preview = document.getElementById(previewId);
+        preview.innerHTML = '';
+        state[stateKey] = [];
+        for (const file of files) {
+          const comp = await compressImageFile(file);
+          state[stateKey].push(comp);
+          const img = document.createElement('img');
+          img.src = comp.base64;
+          preview.appendChild(img);
+        }
+      });
+    }
 
-      for (const file of files) {
-        const comp = await compressImageFile(file);
-        state.fotosPreparadas.push(comp);
-        const img = document.createElement('img');
-        img.src = comp.base64;
-        preview.appendChild(img);
-      }
-    });
+    bindPhotoInput('srv_fotos', 'fotosPreview', 'fotosServicio');
+    bindPhotoInput('uni_fotos', 'uniPreview', 'fotosUnidades');
+    bindPhotoInput('ins_fotos', 'insPreview', 'fotosInstalaciones');
 
     async function apiPost(payload) {
       showLoading(true);
@@ -715,18 +1147,289 @@
         if (data.ok) {
           state.partes = data.partes || [];
           state.servicios = data.servicios || [];
-          document.getElementById('syncStatus').textContent = 'Sincronizado (' + state.servicios.length + ' servicios)';
-          renderCabina();
-          renderRevision();
+          state.cambio_turno = data.cambio_turno || [];
+          state.programados = data.programados || [];
+          document.getElementById('syncStatus').textContent = 'Sincronizado CECOM';
+          renderTodo();
         } else {
-          document.getElementById('syncStatus').textContent = 'Error de conexión';
+          document.getElementById('syncStatus').textContent = 'Error API';
         }
       } catch (err) {
         document.getElementById('syncStatus').textContent = 'Sin conexión API';
       }
     }
 
-    // Guardar servicio
+    function renderTodo() {
+      renderHub();
+      renderCambioTurno();
+      renderProgramados();
+      renderCabina();
+      renderRevision();
+    }
+
+    function renderHub() {
+      const hoy = hoyISO();
+      const consignasActivas = state.cambio_turno.filter(c => c.tipo_relevo === 'CONSIGNA' && c.estatus_consigna === 'PENDIENTE');
+      const progActivos = state.programados.filter(p => p.estatus !== 'REALIZADO' && p.estatus !== 'CANCELADO');
+      const srvHoy = state.servicios.filter(s => String(s.fecha).startsWith(hoy));
+      const porValidar = state.partes.filter(p => p.estatus === 'PENDIENTE_REVISION');
+
+      document.getElementById('kpiConsignas').textContent = consignasActivas.length;
+      document.getElementById('kpiProgramados').textContent = progActivos.length;
+      document.getElementById('kpiServiciosHoy').textContent = srvHoy.length;
+      document.getElementById('kpiPorValidar').textContent = porValidar.length;
+
+      const hubCon = document.getElementById('hubConsignasPreview');
+      hubCon.innerHTML = consignasActivas.length === 0
+        ? '<p class="muted">Sin consignas pendientes en este momento.</p>'
+        : consignasActivas.slice(0, 4).map(c => `
+            <div class="item-box">
+              <div class="item-top">
+                <span class="badge ${c.prioridad === 'Alta' ? 'badge-alta' : 'badge-warn'}">${c.prioridad}</span>
+                <span class="muted">${c.fecha} · Dejó: ${c.turno_saliente}</span>
+              </div>
+              <div>${c.detalle_novedades}</div>
+            </div>
+          `).join('');
+
+      const hubProg = document.getElementById('hubProgramadosPreview');
+      hubProg.innerHTML = progActivos.length === 0
+        ? '<p class="muted">Sin servicios programados pendientes en pizarrón.</p>'
+        : progActivos.slice(0, 4).map(p => `
+            <div class="item-box">
+              <div class="item-top">
+                <strong>${p.fecha_programada} ${p.hora_programada || ''}</strong>
+                <span class="badge badge-azul">${p.estatus}</span>
+              </div>
+              <div><strong>${p.tipo_servicio}</strong> — ${p.lugar_destino}</div>
+            </div>
+          `).join('');
+    }
+
+    // ENTREGA DE UNIDADES
+    document.getElementById('formUnidades').addEventListener('submit', async e => {
+      e.preventDefault();
+      clearAlert();
+      const data = await apiPost({
+        action: 'guardar_cambio_turno',
+        tipo_relevo: 'UNIDADES',
+        fecha: document.getElementById('uni_fecha').value || hoyISO(),
+        turno_saliente: document.getElementById('uni_saliente').value,
+        turno_entrante: document.getElementById('uni_entrante').value,
+        unidad_o_area: document.getElementById('uni_nombre').value.trim(),
+        nivel_combustible_estado: document.getElementById('uni_combustible').value.trim(),
+        entrega_nombre: document.getElementById('uni_entrega').value.trim(),
+        recibe_nombre: document.getElementById('uni_recibe').value.trim(),
+        detalle_novedades: document.getElementById('uni_detalle').value.trim(),
+        fotos: state.fotosUnidades
+      });
+      if (data.ok) {
+        showAlert('Entrega de unidad registrada correctamente.', 'ok');
+        document.getElementById('formUnidades').reset();
+        document.getElementById('uni_fecha').value = hoyISO();
+        document.getElementById('uniPreview').innerHTML = '';
+        state.fotosUnidades = [];
+        await cargarDatos();
+      } else {
+        showAlert(data.error || 'Error al guardar entrega de unidad.', 'err');
+      }
+    });
+
+    // ENTREGA DE INSTALACIONES
+    document.getElementById('formInstalaciones').addEventListener('submit', async e => {
+      e.preventDefault();
+      clearAlert();
+      const data = await apiPost({
+        action: 'guardar_cambio_turno',
+        tipo_relevo: 'INSTALACIONES',
+        fecha: document.getElementById('ins_fecha').value || hoyISO(),
+        turno_saliente: document.getElementById('ins_saliente').value,
+        turno_entrante: document.getElementById('ins_entrante').value,
+        unidad_o_area: document.getElementById('ins_area').value.trim(),
+        nivel_combustible_estado: document.getElementById('ins_estado').value.trim(),
+        entrega_nombre: document.getElementById('ins_entrega').value.trim(),
+        recibe_nombre: document.getElementById('ins_recibe').value.trim(),
+        detalle_novedades: document.getElementById('ins_detalle').value.trim(),
+        fotos: state.fotosInstalaciones
+      });
+      if (data.ok) {
+        showAlert('Entrega de instalaciones registrada correctamente.', 'ok');
+        document.getElementById('ins_detalle').value = '';
+        document.getElementById('ins_estado').value = '';
+        document.getElementById('insPreview').innerHTML = '';
+        state.fotosInstalaciones = [];
+        await cargarDatos();
+      } else {
+        showAlert(data.error || 'Error al guardar entrega de instalaciones.', 'err');
+      }
+    });
+
+    // CONSIGNAS PENDIENTES
+    document.getElementById('formConsigna').addEventListener('submit', async e => {
+      e.preventDefault();
+      clearAlert();
+      const saliente = document.getElementById('con_saliente').value;
+      const data = await apiPost({
+        action: 'guardar_cambio_turno',
+        tipo_relevo: 'CONSIGNA',
+        fecha: document.getElementById('con_fecha').value || hoyISO(),
+        turno_saliente: saliente,
+        turno_entrante: saliente === 'Turno Rojo' ? 'Turno Azul' : 'Turno Rojo',
+        prioridad: document.getElementById('con_prioridad').value,
+        entrega_nombre: document.getElementById('con_entrega').value.trim(),
+        detalle_novedades: document.getElementById('con_detalle').value.trim(),
+        estatus_consigna: 'PENDIENTE'
+      });
+      if (data.ok) {
+        showAlert('Consigna guardada. Pasará visible automáticamente entre turnos hasta marcarse atendida.', 'ok');
+        document.getElementById('con_detalle').value = '';
+        await cargarDatos();
+      } else {
+        showAlert(data.error || 'Error al guardar consigna.', 'err');
+      }
+    });
+
+    window.marcarConsignaAtendida = async function(idRegistro) {
+      const recibe = prompt('¿Quién da por atendida/recibida esta consigna?') || 'Turno en guardia';
+      const data = await apiPost({
+        action: 'resolver_consigna',
+        id_registro: idRegistro,
+        estatus_consigna: 'ATENDIDA',
+        recibe_nombre: recibe
+      });
+      if (data.ok) {
+        showAlert('Consigna marcada como ATENDIDA.', 'ok');
+        await cargarDatos();
+      }
+    };
+
+    function renderCambioTurno() {
+      const unidades = state.cambio_turno.filter(x => x.tipo_relevo === 'UNIDADES').slice().reverse();
+      document.getElementById('listaUnidades').innerHTML = unidades.length === 0
+        ? '<p class="muted">Aún no hay entregas de unidades registradas.</p>'
+        : unidades.slice(0, 8).map(u => `
+            <div class="item-box">
+              <div class="item-top">
+                <strong>${u.unidad_o_area}</strong>
+                <span class="muted">${u.fecha} · ${u.turno_saliente} → ${u.turno_entrante}</span>
+              </div>
+              <div class="muted">Estado/Combustible: ${u.nivel_combustible_estado}</div>
+              <div style="margin-top:4px;">${u.detalle_novedades}</div>
+              <div class="muted" style="margin-top:4px;">Entregó: ${u.entrega_nombre} | Recibió: ${u.recibe_nombre}</div>
+            </div>
+          `).join('');
+
+      const inst = state.cambio_turno.filter(x => x.tipo_relevo === 'INSTALACIONES').slice().reverse();
+      document.getElementById('listaInstalaciones').innerHTML = inst.length === 0
+        ? '<p class="muted">Aún no hay entregas de instalaciones registradas.</p>'
+        : inst.slice(0, 8).map(i => `
+            <div class="item-box">
+              <div class="item-top">
+                <strong>${i.unidad_o_area}</strong>
+                <span class="muted">${i.fecha} · ${i.turno_saliente} → ${i.turno_entrante}</span>
+              </div>
+              <div class="muted">Condiciones: ${i.nivel_combustible_estado}</div>
+              <div style="margin-top:4px;">${i.detalle_novedades}</div>
+              <div class="muted" style="margin-top:4px;">Entregó: ${i.entrega_nombre} | Recibió: ${i.recibe_nombre}</div>
+            </div>
+          `).join('');
+
+      const consignas = state.cambio_turno.filter(x => x.tipo_relevo === 'CONSIGNA' && x.estatus_consigna === 'PENDIENTE');
+      document.getElementById('listaConsignasPendientes').innerHTML = consignas.length === 0
+        ? '<p class="muted">No hay consignas pendientes activas.</p>'
+        : consignas.map(c => `
+            <div class="item-box">
+              <div class="item-top">
+                <div>
+                  <span class="badge ${c.prioridad === 'Alta' ? 'badge-alta' : 'badge-warn'}">${c.prioridad}</span>
+                  <span class="muted"> ${c.fecha} · Dejó: ${c.turno_saliente} (${c.entrega_nombre})</span>
+                </div>
+                <button type="button" class="btn-success btn-small" onclick='marcarConsignaAtendida("${c.id_registro}")'>Marcar Atendida</button>
+              </div>
+              <div>${c.detalle_novedades}</div>
+            </div>
+          `).join('');
+    }
+
+    // PIZARRÓN DE SERVICIOS PROGRAMADOS
+    document.getElementById('formProgramado').addEventListener('submit', async e => {
+      e.preventDefault();
+      clearAlert();
+      const data = await apiPost({
+        action: 'guardar_programado',
+        id_programado: document.getElementById('prg_id').value || undefined,
+        fecha_programada: document.getElementById('prg_fecha').value || hoyISO(),
+        hora_programada: document.getElementById('prg_hora').value,
+        turno_asignado: document.getElementById('prg_turno').value,
+        area_cecom: document.getElementById('prg_area').value,
+        estatus: document.getElementById('prg_estatus').value,
+        tipo_servicio: document.getElementById('prg_tipo').value.trim(),
+        lugar_destino: document.getElementById('prg_lugar').value.trim(),
+        solicitante_contacto: document.getElementById('prg_solicitante').value.trim(),
+        unidad_asignada: document.getElementById('prg_unidad').value.trim(),
+        observaciones: document.getElementById('prg_obs').value.trim()
+      });
+      if (data.ok) {
+        showAlert('Pizarrón actualizado (' + data.id_programado + ').', 'ok');
+        limpiarProgramado();
+        await cargarDatos();
+      } else {
+        showAlert(data.error || 'Error al guardar en pizarrón.', 'err');
+      }
+    });
+
+    function limpiarProgramado() {
+      document.getElementById('prg_id').value = '';
+      document.getElementById('prg_fecha').value = hoyISO();
+      document.getElementById('prg_hora').value = '';
+      document.getElementById('prg_tipo').value = '';
+      document.getElementById('prg_lugar').value = '';
+      document.getElementById('prg_solicitante').value = '';
+      document.getElementById('prg_unidad').value = '';
+      document.getElementById('prg_obs').value = '';
+      document.getElementById('prg_estatus').value = 'PROGRAMADO';
+    }
+
+    document.getElementById('btnLimpiarProg').addEventListener('click', limpiarProgramado);
+
+    window.editarProgramado = function(id) {
+      const p = state.programados.find(x => x.id_programado === id);
+      if (!p) return;
+      document.getElementById('prg_id').value = p.id_programado;
+      document.getElementById('prg_fecha').value = p.fecha_programada || hoyISO();
+      document.getElementById('prg_hora').value = p.hora_programada || '';
+      document.getElementById('prg_turno').value = p.turno_asignado || 'Turno Rojo';
+      document.getElementById('prg_area').value = p.area_cecom || 'Prehospitalaria';
+      document.getElementById('prg_estatus').value = p.estatus || 'PROGRAMADO';
+      document.getElementById('prg_tipo').value = p.tipo_servicio || '';
+      document.getElementById('prg_lugar').value = p.lugar_destino || '';
+      document.getElementById('prg_solicitante').value = p.solicitante_contacto || '';
+      document.getElementById('prg_unidad').value = p.unidad_asignada || '';
+      document.getElementById('prg_obs').value = p.observaciones || '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    function renderProgramados() {
+      const lista = state.programados.slice().reverse();
+      document.getElementById('listaProgramados').innerHTML = lista.length === 0
+        ? '<p class="muted">El pizarrón digital no tiene servicios programados aún.</p>'
+        : lista.map(p => `
+            <div class="item-box">
+              <div class="item-top">
+                <div>
+                  <strong>${p.fecha_programada} · ${p.hora_programada || '--:--'}</strong>
+                  <span class="badge ${p.estatus === 'REALIZADO' ? 'badge-ok' : 'badge-azul'}">${p.estatus}</span>
+                </div>
+                <button type="button" class="btn-secondary btn-small" onclick='editarProgramado("${p.id_programado}")'>Modificar</button>
+              </div>
+              <div><strong>${p.area_cecom}: ${p.tipo_servicio}</strong></div>
+              <div class="muted">Lugar/Destino: ${p.lugar_destino} | Turno: ${p.turno_asignado} | Unidad: ${p.unidad_asignada || 'Por asignar'}</div>
+              ${p.observaciones ? `<div style="margin-top:4px;">${p.observaciones}</div>` : ''}
+            </div>
+          `).join('');
+    }
+
+    // CAPTURISTA DE PARTE DE NOVEDADES
     document.getElementById('formServicio').addEventListener('submit', async e => {
       e.preventDefault();
       clearAlert();
@@ -742,7 +1445,7 @@
       const fecha = document.getElementById('srv_fecha').value || hoyISO();
       const turno = document.getElementById('srv_turno').value;
 
-      const payload = {
+      const data = await apiPost({
         action: 'guardar_servicio',
         id_servicio: document.getElementById('srv_id_servicio').value || undefined,
         id_parte: fecha + '_' + turno.replace(/\s+/g, '_'),
@@ -764,20 +1467,19 @@
         paciente_afectaciones: document.getElementById('srv_paciente').value.trim(),
         narracion_servicio: narracion,
         capturo: document.getElementById('srv_capturo').value.trim(),
-        fotos: state.fotosPreparadas
-      };
+        fotos: state.fotosServicio
+      });
 
-      const data = await apiPost(payload);
       if (data.ok) {
-        showAlert('Servicio guardado con folio ' + data.id_servicio + (data.urls_fotos?.length ? ' y ' + data.urls_fotos.length + ' foto(s) en Drive.' : '.'), 'ok');
-        limpiarFormulario();
+        showAlert('Servicio guardado con folio ' + data.id_servicio + '.', 'ok');
+        limpiarFormularioServicio();
         await cargarDatos();
       } else {
         showAlert('Error al guardar: ' + (data.error || 'Intenta de nuevo'), 'err');
       }
     });
 
-    function limpiarFormulario() {
+    function limpiarFormularioServicio() {
       document.getElementById('srv_id_servicio').value = '';
       document.getElementById('srv_tipo').value = '';
       document.getElementById('srv_h_llamada').value = '';
@@ -794,12 +1496,14 @@
       document.getElementById('srv_fotos').value = '';
       document.getElementById('fotosPreview').innerHTML = '';
       document.getElementById('srv_estatus').value = 'COMPLETO';
-      state.fotosPreparadas = [];
+      state.fotosServicio = [];
     }
 
-    document.getElementById('btnLimpiarForm').addEventListener('click', limpiarFormulario);
+    document.getElementById('btnLimpiarForm').addEventListener('click', limpiarFormularioServicio);
 
-    function cargarServicioEnFormulario(srv) {
+    window.editarServicioPorId = function(id) {
+      const srv = state.servicios.find(x => x.id_servicio === id);
+      if (!srv) return;
       document.getElementById('srv_id_servicio').value = srv.id_servicio || '';
       document.getElementById('srv_fecha').value = srv.fecha || hoyISO();
       document.getElementById('srv_turno').value = srv.turno || 'Turno Rojo';
@@ -819,64 +1523,35 @@
       document.getElementById('srv_paciente').value = srv.paciente_afectaciones || '';
       document.getElementById('srv_narracion').value = srv.narracion_servicio || '';
       document.getElementById('srv_capturo').value = srv.capturo || '';
+      abrirModulo('view-comando', 'sub-captura');
+    };
 
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      document.querySelector('[data-tab="tab-captura"]').classList.add('active');
-      document.getElementById('tab-captura').classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
+    // RADIO OPERADOR
     function renderCabina() {
       const fecha = document.getElementById('cab_fecha').value || hoyISO();
       const turno = document.getElementById('cab_turno').value;
       const idParte = fecha + '_' + turno.replace(/\s+/g, '_');
 
-      const parteExistente = state.partes.find(p => p.id_parte === idParte);
-      if (parteExistente) {
-        if (!document.getElementById('cab_operador').value) {
-          document.getElementById('cab_operador').value = parteExistente.radio_operador || '';
-        }
-        if (!document.getElementById('cab_estado_fuerza').value) {
-          document.getElementById('cab_estado_fuerza').value = parteExistente.estado_fuerza || '';
-        }
-      }
-
       const filtrados = state.servicios.filter(s => s.id_parte === idParte);
       document.getElementById('cabContador').textContent = filtrados.length + ' servicio(s)';
       const cont = document.getElementById('listaServiciosCabina');
-      cont.innerHTML = '';
 
-      if (filtrados.length === 0) {
-        cont.innerHTML = '<p class="muted">No hay servicios registrados para ' + fecha + ' en ' + turno + '.</p>';
-        return;
-      }
-
-      filtrados.forEach(s => {
-        const div = document.createElement('div');
-        div.className = 'service-item';
-        const turnoBadge = s.turno === 'Turno Azul' ? 'badge-azul' : 'badge-rojo';
-        const estBadge = s.estatus_revision === 'EN_PROCESO' ? 'badge-warn' : 'badge-ok';
-
-        div.innerHTML = `
-          <div class="service-top">
-            <div>
-              <strong>${s.id_servicio}</strong> · <span class="badge ${turnoBadge}">${s.turno}</span> · <span class="badge ${estBadge}">${s.estatus_revision}</span>
+      cont.innerHTML = filtrados.length === 0
+        ? '<p class="muted">No hay servicios registrados para ' + fecha + ' en ' + turno + '.</p>'
+        : filtrados.map(s => `
+            <div class="item-box">
+              <div class="item-top">
+                <div>
+                  <strong>${s.id_servicio}</strong> · <span class="badge ${s.turno === 'Turno Azul' ? 'badge-azul' : 'badge-rojo'}">${s.turno}</span> · <span class="badge ${s.estatus_revision === 'EN_PROCESO' ? 'badge-warn' : 'badge-ok'}">${s.estatus_revision}</span>
+                </div>
+                <button type="button" class="btn-secondary btn-small" onclick='editarServicioPorId("${s.id_servicio}")'>Editar / Completar</button>
+              </div>
+              <div><strong>${s.area_cecom} — ${s.tipo_servicio || ''}</strong> | Lugar: ${s.ubicacion_lugar || ''}</div>
+              <div class="muted">Horas → Llamada: ${s.hora_llamada || '--:--'} | Salida: ${s.hora_salida || '--:--'} | Llegada: ${s.hora_llegada || '--:--'} | Retorno: ${s.hora_retorno || '--:--'}</div>
+              <div style="margin-top:6px;">${s.narracion_servicio || ''}</div>
             </div>
-            <button type="button" class="btn-secondary btn-small" onclick='editarServicioPorId("${s.id_servicio}")'>Editar / Completar</button>
-          </div>
-          <div><strong>${s.area_cecom} — ${s.tipo_servicio || 'Sin tipo'}</strong> | Lugar: ${s.ubicacion_lugar || ''}</div>
-          <div class="muted">Horas → Llamada: ${s.hora_llamada || '--:--'} | Salida: ${s.hora_salida || '--:--'} | Llegada: ${s.hora_llegada || '--:--'} | Retorno: ${s.hora_retorno || '--:--'}</div>
-          <div style="margin-top:6px;">${s.narracion_servicio || ''}</div>
-        `;
-        cont.appendChild(div);
-      });
+          `).join('');
     }
-
-    window.editarServicioPorId = function(id) {
-      const srv = state.servicios.find(x => x.id_servicio === id);
-      if (srv) cargarServicioEnFormulario(srv);
-    };
 
     document.getElementById('cab_fecha').addEventListener('change', renderCabina);
     document.getElementById('cab_turno').addEventListener('change', renderCabina);
@@ -905,6 +1580,7 @@
       }
     });
 
+    // REVISIÓN Y VALIDACIÓN OFICIAL
     function renderRevision() {
       const select = document.getElementById('rev_parte_select');
       const prevVal = select.value;
@@ -920,7 +1596,6 @@
       if (prevVal && state.partes.some(p => p.id_parte === prevVal)) {
         select.value = prevVal;
       }
-
       pintarDetalleRevision();
     }
 
@@ -945,25 +1620,19 @@
       }
 
       const srvs = state.servicios.filter(s => s.id_parte === idParte);
-      if (srvs.length === 0) {
-        list.innerHTML = '<p class="muted">Este corte no tiene servicios asociados.</p>';
-        return;
-      }
-
-      srvs.forEach(s => {
-        const div = document.createElement('div');
-        div.className = 'service-item';
-        div.innerHTML = `
-          <div class="service-top">
-            <strong>${s.id_servicio} — ${s.area_cecom}</strong>
-            <button type="button" class="btn-secondary btn-small" onclick='editarServicioPorId("${s.id_servicio}")'>Corregir en Formulario</button>
-          </div>
-          <div class="muted">Lugar: ${s.ubicacion_lugar || ''} | Horas: ${s.hora_llamada || '--:--'} / ${s.hora_salida || '--:--'} / ${s.hora_llegada || '--:--'} / ${s.hora_retorno || '--:--'}</div>
-          <div style="margin-top:6px;"><strong>Relatoría:</strong> ${s.narracion_servicio || ''}</div>
-          ${s.urls_fotos ? `<div class="muted" style="margin-top:4px;">Evidencias: ${s.urls_fotos}</div>` : ''}
-        `;
-        list.appendChild(div);
-      });
+      list.innerHTML = srvs.length === 0
+        ? '<p class="muted">Este corte no tiene servicios asociados.</p>'
+        : srvs.map(s => `
+            <div class="item-box">
+              <div class="item-top">
+                <strong>${s.id_servicio} — ${s.area_cecom}</strong>
+                <button type="button" class="btn-secondary btn-small" onclick='editarServicioPorId("${s.id_servicio}")'>Corregir en Formulario</button>
+              </div>
+              <div class="muted">Lugar: ${s.ubicacion_lugar || ''} | Horas: ${s.hora_llamada || '--:--'} / ${s.hora_salida || '--:--'} / ${s.hora_llegada || '--:--'} / ${s.hora_retorno || '--:--'}</div>
+              <div style="margin-top:6px;"><strong>Relatoría:</strong> ${s.narracion_servicio || ''}</div>
+              ${s.urls_fotos ? `<div class="muted" style="margin-top:4px;">Evidencias: ${s.urls_fotos}</div>` : ''}
+            </div>
+          `).join('');
     }
 
     document.getElementById('rev_parte_select').addEventListener('change', pintarDetalleRevision);
@@ -996,9 +1665,11 @@
       }
     });
 
-    // Inicialización
-    document.getElementById('srv_fecha').value = hoyISO();
-    document.getElementById('cab_fecha').value = hoyISO();
+    // Inicialización de fechas
+    const hoy = hoyISO();
+    ['srv_fecha', 'cab_fecha', 'uni_fecha', 'ins_fecha', 'con_fecha', 'prg_fecha'].forEach(id => {
+      document.getElementById(id).value = hoy;
+    });
     cargarDatos();
   </script>
 </body>
