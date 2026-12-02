@@ -1,33 +1,1005 @@
-============================================================
-CECOM - CENTRO DE COMANDO (CMPC-GIRyBT TONATICO)
-Prehospitalaria · Rescate · Bomberos
-============================================================
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CECOM — Centro de Comando | CMPC-GIRyBT Tonatico</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #ea580c;
+      --primary-hover: #c2410c;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --info: #0284c7;
+    }
 
-1. RECURSOS Y ENLACES CONFIGURADOS
-- Hoja de cálculo (ID): 1ZsceP-rRhZvwlMcMyZf1Yo3kBHwI76e-op6YcBtbzjE
-- Carpeta Partes Validados (ID): 1O9QmIPe5zwLpO3e7fcZ9kZ5wIEEX_Ikz
-- Folder Evidencias Fotográficas (ID): 10UBySmug69xlu5q5Cd4E9HRh5sOBlX3T
-- Web App Google Apps Script (/exec):
-  https://script.google.com/macros/s/AKfycbzmMS81pEekM89UiQBDXhhS23OuIXyYZZKjRVWpdbov97ny47MefuGTWDR2zrDQarfhjw/exec
-- Repositorio GitHub:
-  pcgirybttonatico/sistema-interno-cecom
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
-2. PESTAÑAS EN GOOGLE SHEETS
-A) Partes_Turno
-   Columnas:
-   id_parte | fecha | turno | radio_operador | estado_fuerza | total_servicios | estatus | reviso_reyna | fecha_validacion | url_documento
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 48px;
+    }
 
-B) Servicios_CECOM
-   Columnas:
-   id_servicio | id_parte | fecha | turno | area_cecom | tipo_servicio | hora_llamada | hora_salida | hora_llegada | hora_retorno | ubicacion_lugar | medio_reporte | quien_reporta | telefono_contacto | motivo_reporte | unidad_personal | paciente_afectaciones | narracion_servicio | urls_fotos | capturo | estatus_revision
+    header {
+      background: linear-gradient(135deg, #7c2d12 0%, #9a3412 45%, #1e293b 100%);
+      border-bottom: 2px solid var(--accent);
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
 
-3. ESTRUCTURA DEL PARTE OFICIAL (4 COLUMNAS)
-- Columna 1: Cronometría (Hora llamada, Hora salida, Hora llegada al lugar, Hora retorno a base)
-- Columna 2: Datos del lugar y reporte (Ubicación, Medio, Quien reportó, Teléfono de contacto, Qué reportó)
-- Columna 3: Narración del servicio (Área CECOM, Tipo, Unidad/Personal, Atención/Afectaciones, Relatoría)
-- Columna 4: Evidencias fotográficas (Enlaces a archivos en Drive)
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
 
-4. FLUJO OPERATIVO Y DE REVISIÓN
-1) Captura de servicio (Operativo / Cabina): registra el servicio en Turno Rojo o Turno Azul, marca COMPLETO o EN_PROCESO y adjunta fotos comprimidas que se suben a Drive.
-2) Corte de Radio Operador: concentra los servicios del turno, registra estado de fuerza y envía a revisión (bloqueando si hay servicios en EN_PROCESO).
-3) Revisión y validación: permite corregir detalles, aprobar el parte y generar el documento oficial en la carpeta de Partes Validados.
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: #fed7aa;
+    }
+
+    .status-pill {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 18px auto 0;
+      padding: 0 14px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 12px 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .req {
+      color: #fb923c;
+    }
+
+    input, select, textarea {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 11px;
+      font-size: 0.92rem;
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    button {
+      border: none;
+      border-radius: 9px;
+      padding: 11px 16px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-info {
+      background: var(--info);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #334155;
+      color: #f8fafc;
+    }
+
+    .btn-small {
+      padding: 7px 11px;
+      font-size: 0.8rem;
+    }
+
+    .alert {
+      padding: 12px 14px;
+      border-radius: 9px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-ok {
+      background: rgba(22, 163, 74, 0.2);
+      border: 1px solid #22c55e;
+      color: #bbf7d0;
+    }
+
+    .alert-err {
+      background: rgba(220, 38, 38, 0.2);
+      border: 1px solid #ef4444;
+      color: #fecaca;
+    }
+
+    .preview-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .preview-grid img {
+      width: 78px;
+      height: 78px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .service-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .service-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .badge-rojo {
+      background: rgba(220, 38, 38, 0.25);
+      color: #fca5a5;
+      border: 1px solid #ef4444;
+    }
+
+    .badge-azul {
+      background: rgba(2, 132, 199, 0.25);
+      color: #7dd3fc;
+      border: 1px solid #38bdf8;
+    }
+
+    .badge-ok {
+      background: rgba(22, 163, 74, 0.25);
+      color: #86efac;
+      border: 1px solid #22c55e;
+    }
+
+    .badge-warn {
+      background: rgba(245, 158, 11, 0.25);
+      color: #fde68a;
+      border: 1px solid #f59e0b;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    a.doc-link {
+      color: #38bdf8;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .loading-overlay.show {
+      display: flex;
+    }
+  </style>
+</head>
+<body>
+  <div id="loading" class="loading-overlay">Procesando en CECOM...</div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>CECOM — CENTRO DE COMANDO</h1>
+        <p>Prehospitalaria · Rescate · Bomberos | CMPC-GIRyBT Tonatico</p>
+      </div>
+      <div class="status-pill">
+        <span class="dot"></span>
+        <span id="syncStatus">Conectado a API CECOM</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="alertBox" class="alert"></div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab-captura">1. Captura Servicio</button>
+      <button class="tab-btn" data-tab="tab-cabina">2. Corte Radio Operador</button>
+      <button class="tab-btn" data-tab="tab-revision">3. Revisión y Validación</button>
+    </div>
+
+    <!-- TAB 1: CAPTURA OPERATIVA / CABINA -->
+    <section id="tab-captura" class="panel active">
+      <form id="formServicio" class="card">
+        <div class="card-title">
+          <span>Registro de Servicio Operativo</span>
+          <button type="button" class="btn-secondary btn-small" id="btnLimpiarForm">Nuevo / Limpiar</button>
+        </div>
+
+        <input type="hidden" id="srv_id_servicio" />
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="srv_fecha">Fecha <span class="req">*</span></label>
+            <input type="date" id="srv_fecha" required />
+          </div>
+
+          <div class="field">
+            <label for="srv_turno">Turno <span class="req">*</span></label>
+            <select id="srv_turno" required>
+              <option value="Turno Rojo">Turno Rojo</option>
+              <option value="Turno Azul">Turno Azul</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="srv_area">Rama / Sección CECOM <span class="req">*</span></label>
+            <select id="srv_area" required>
+              <option value="Prehospitalaria">Atención Prehospitalaria</option>
+              <option value="Rescate">Rescate</option>
+              <option value="Bomberos">Bomberos</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="srv_tipo">Tipo específico de servicio <span class="req">*</span></label>
+            <input type="text" id="srv_tipo" placeholder="Ej. Urgencia médica, Incendio pastizal, Rescate..." required />
+          </div>
+
+          <div class="field">
+            <label for="srv_estatus">Estado del registro <span class="req">*</span></label>
+            <select id="srv_estatus">
+              <option value="COMPLETO">COMPLETO (Listo para parte)</option>
+              <option value="EN_PROCESO">EN_PROCESO (Unidad en servicio / pendiente cierre)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card" style="background: var(--card-2); margin-top: 6px;">
+          <div class="card-title" style="font-size: 0.92rem;">Cronometría del Servicio</div>
+          <div class="grid-4">
+            <div class="field">
+              <label for="srv_h_llamada">Hora llamada</label>
+              <input type="time" id="srv_h_llamada" />
+            </div>
+            <div class="field">
+              <label for="srv_h_salida">Hora salida</label>
+              <input type="time" id="srv_h_salida" />
+            </div>
+            <div class="field">
+              <label for="srv_h_llegada">Hora llegada al lugar</label>
+              <input type="time" id="srv_h_llegada" />
+            </div>
+            <div class="field">
+              <label for="srv_h_retorno">Hora retorno a base</label>
+              <input type="time" id="srv_h_retorno" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="background: var(--card-2);">
+          <div class="card-title" style="font-size: 0.92rem;">Datos del Lugar y Quien Reporta</div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="srv_ubicacion">Lugar / Comunidad / Referencia <span class="req">*</span></label>
+              <input type="text" id="srv_ubicacion" placeholder="Ej. Barrio Santa María, La Vega, El Terrero, Carretera..." required />
+            </div>
+            <div class="field">
+              <label for="srv_medio">Medio de reporte</label>
+              <select id="srv_medio">
+                <option value="Línea directa / Cabina">Línea directa / Cabina</option>
+                <option value="WhatsApp / Radio">WhatsApp / Radio</option>
+                <option value="C4 / 911">C4 / 911</option>
+                <option value="Reporte directo en base">Reporte directo en base</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="srv_quien_reporta">Quien reportó</label>
+              <input type="text" id="srv_quien_reporta" placeholder="Nombre o 'No proporcionó'" />
+            </div>
+            <div class="field">
+              <label for="srv_telefono">Número de contacto</label>
+              <input type="text" id="srv_telefono" placeholder="Teléfono o 'No proporcionó'" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="srv_motivo">Qué reportó (Motivo inicial) <span class="req">*</span></label>
+            <input type="text" id="srv_motivo" placeholder="Resumen breve del reporte inicial" required />
+          </div>
+        </div>
+
+        <div class="card" style="background: var(--card-2);">
+          <div class="card-title" style="font-size: 0.92rem;">Unidad, Personal y Narración del Servicio</div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="srv_unidad">Unidad y personal asignado</label>
+              <input type="text" id="srv_unidad" placeholder="Ej. Ambulancia / Unidad / Elementos en guardia" />
+            </div>
+            <div class="field">
+              <label for="srv_capturo">Capturó (Operativo / Radio Operador)</label>
+              <input type="text" id="srv_capturo" placeholder="Nombre de quien captura" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="srv_paciente">Datos de atención / lesionados / afectaciones (si aplica)</label>
+            <input type="text" id="srv_paciente" placeholder="Edad, valoración inicial, traslado, daños o apoyo de otras instancias" />
+          </div>
+
+          <div class="field">
+            <label for="srv_narracion">Narración del servicio <span class="req">*</span></label>
+            <textarea id="srv_narracion" placeholder="Describe qué se encontró en el sitio, maniobras/acciones realizadas y cierre del servicio..." required></textarea>
+          </div>
+        </div>
+
+        <div class="card" style="background: var(--card-2);">
+          <div class="card-title" style="font-size: 0.92rem;">Evidencias Fotográficas</div>
+          <div class="field">
+            <label for="srv_fotos">Seleccionar fotos (se suben automáticamente a Drive)</label>
+            <input type="file" id="srv_fotos" accept="image/*" multiple />
+          </div>
+          <div id="fotosPreview" class="preview-grid"></div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn-primary">Guardar Servicio en CECOM</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- TAB 2: CORTE DEL RADIO OPERADOR -->
+    <section id="tab-cabina" class="panel">
+      <div class="card">
+        <div class="card-title">
+          <span>Concentración y Cierre de Turno (Radio Operador)</span>
+          <button type="button" class="btn-secondary btn-small" id="btnRefrescarCabina">Actualizar lista</button>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="cab_fecha">Fecha del corte</label>
+            <input type="date" id="cab_fecha" />
+          </div>
+          <div class="field">
+            <label for="cab_turno">Turno</label>
+            <select id="cab_turno">
+              <option value="Turno Rojo">Turno Rojo</option>
+              <option value="Turno Azul">Turno Azul</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cab_operador">Radio Operador en turno</label>
+            <input type="text" id="cab_operador" placeholder="Nombre del Radio Operador" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cab_estado_fuerza">Estado de fuerza general del turno</label>
+          <textarea id="cab_estado_fuerza" placeholder="Unidades operativas, ambulancias, equipo de rescate/bomberos y personal de guardia..."></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-success" id="btnEnviarRevision">Enviar Corte a Revisión</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Servicios del Turno Seleccionado</span>
+          <span id="cabContador" class="muted">0 servicios</span>
+        </div>
+        <div id="listaServiciosCabina"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: REVISIÓN Y VALIDACIÓN -->
+    <section id="tab-revision" class="panel">
+      <div class="card">
+        <div class="card-title">
+          <span>Bandeja de Revisión y Validación de Parte</span>
+          <button type="button" class="btn-secondary btn-small" id="btnRefrescarRevision">Actualizar bandeja</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="rev_parte_select">Seleccionar corte pendiente o registrado</label>
+            <select id="rev_parte_select"></select>
+          </div>
+          <div class="field">
+            <label for="rev_reviso_nombre">Validado por</label>
+            <input type="text" id="rev_reviso_nombre" value="Reina García" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="rev_estado_fuerza">Ajustar Estado de Fuerza antes de validar</label>
+          <textarea id="rev_estado_fuerza"></textarea>
+        </div>
+
+        <div id="revServiciosList"></div>
+
+        <div class="btn-row" style="margin-top: 14px;">
+          <button type="button" class="btn-info" id="btnValidarParte">Validar y Generar Parte Oficial</button>
+        </div>
+
+        <div id="revResultadoDoc" style="margin-top: 12px;"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzmMS81pEekM89UiQBDXhhS23OuIXyYZZKjRVWpdbov97ny47MefuGTWDR2zrDQarfhjw/exec';
+
+    let state = {
+      partes: [],
+      servicios: [],
+      fotosPreparadas: []
+    };
+
+    const hoyISO = () => {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now.getTime() - offset).toISOString().split('T')[0];
+    };
+
+    function showLoading(show) {
+      document.getElementById('loading').classList.toggle('show', !!show);
+    }
+
+    function showAlert(msg, type = 'ok') {
+      const box = document.getElementById('alertBox');
+      box.textContent = msg;
+      box.className = 'alert show ' + (type === 'ok' ? 'alert-ok' : 'alert-err');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function clearAlert() {
+      const box = document.getElementById('alertBox');
+      box.className = 'alert';
+      box.textContent = '';
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+        if (btn.dataset.tab === 'tab-cabina') renderCabina();
+        if (btn.dataset.tab === 'tab-revision') renderRevision();
+      });
+    });
+
+    // Compresión ligera de imagen antes de enviar a Apps Script
+    function compressImageFile(file, maxWidth = 1280, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            resolve({
+              name: file.name.replace(/\.[^/.]+$/, '') + '.jpg',
+              mimeType: 'image/jpeg',
+              base64: dataUrl
+            });
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('srv_fotos').addEventListener('change', async e => {
+      const files = Array.from(e.target.files || []);
+      const preview = document.getElementById('fotosPreview');
+      preview.innerHTML = '';
+      state.fotosPreparadas = [];
+
+      for (const file of files) {
+        const comp = await compressImageFile(file);
+        state.fotosPreparadas.push(comp);
+        const img = document.createElement('img');
+        img.src = comp.base64;
+        preview.appendChild(img);
+      }
+    });
+
+    async function apiPost(payload) {
+      showLoading(true);
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        return await res.json();
+      } finally {
+        showLoading(false);
+      }
+    }
+
+    async function cargarDatos() {
+      try {
+        const res = await fetch(API_URL + '?action=listar');
+        const data = await res.json();
+        if (data.ok) {
+          state.partes = data.partes || [];
+          state.servicios = data.servicios || [];
+          document.getElementById('syncStatus').textContent = 'Sincronizado (' + state.servicios.length + ' servicios)';
+          renderCabina();
+          renderRevision();
+        } else {
+          document.getElementById('syncStatus').textContent = 'Error de conexión';
+        }
+      } catch (err) {
+        document.getElementById('syncStatus').textContent = 'Sin conexión API';
+      }
+    }
+
+    // Guardar servicio
+    document.getElementById('formServicio').addEventListener('submit', async e => {
+      e.preventDefault();
+      clearAlert();
+
+      const estatus = document.getElementById('srv_estatus').value;
+      const narracion = document.getElementById('srv_narracion').value.trim();
+
+      if (estatus === 'COMPLETO' && narracion.length < 8) {
+        showAlert('Para marcar el servicio como COMPLETO, escribe una narración más detallada.', 'err');
+        return;
+      }
+
+      const fecha = document.getElementById('srv_fecha').value || hoyISO();
+      const turno = document.getElementById('srv_turno').value;
+
+      const payload = {
+        action: 'guardar_servicio',
+        id_servicio: document.getElementById('srv_id_servicio').value || undefined,
+        id_parte: fecha + '_' + turno.replace(/\s+/g, '_'),
+        fecha,
+        turno,
+        area_cecom: document.getElementById('srv_area').value,
+        tipo_servicio: document.getElementById('srv_tipo').value.trim(),
+        estatus_revision: estatus,
+        hora_llamada: document.getElementById('srv_h_llamada').value,
+        hora_salida: document.getElementById('srv_h_salida').value,
+        hora_llegada: document.getElementById('srv_h_llegada').value,
+        hora_retorno: document.getElementById('srv_h_retorno').value,
+        ubicacion_lugar: document.getElementById('srv_ubicacion').value.trim(),
+        medio_reporte: document.getElementById('srv_medio').value,
+        quien_reporta: document.getElementById('srv_quien_reporta').value.trim() || 'No proporcionó',
+        telefono_contacto: document.getElementById('srv_telefono').value.trim() || 'No proporcionó',
+        motivo_reporte: document.getElementById('srv_motivo').value.trim(),
+        unidad_personal: document.getElementById('srv_unidad').value.trim(),
+        paciente_afectaciones: document.getElementById('srv_paciente').value.trim(),
+        narracion_servicio: narracion,
+        capturo: document.getElementById('srv_capturo').value.trim(),
+        fotos: state.fotosPreparadas
+      };
+
+      const data = await apiPost(payload);
+      if (data.ok) {
+        showAlert('Servicio guardado con folio ' + data.id_servicio + (data.urls_fotos?.length ? ' y ' + data.urls_fotos.length + ' foto(s) en Drive.' : '.'), 'ok');
+        limpiarFormulario();
+        await cargarDatos();
+      } else {
+        showAlert('Error al guardar: ' + (data.error || 'Intenta de nuevo'), 'err');
+      }
+    });
+
+    function limpiarFormulario() {
+      document.getElementById('srv_id_servicio').value = '';
+      document.getElementById('srv_tipo').value = '';
+      document.getElementById('srv_h_llamada').value = '';
+      document.getElementById('srv_h_salida').value = '';
+      document.getElementById('srv_h_llegada').value = '';
+      document.getElementById('srv_h_retorno').value = '';
+      document.getElementById('srv_ubicacion').value = '';
+      document.getElementById('srv_quien_reporta').value = '';
+      document.getElementById('srv_telefono').value = '';
+      document.getElementById('srv_motivo').value = '';
+      document.getElementById('srv_unidad').value = '';
+      document.getElementById('srv_paciente').value = '';
+      document.getElementById('srv_narracion').value = '';
+      document.getElementById('srv_fotos').value = '';
+      document.getElementById('fotosPreview').innerHTML = '';
+      document.getElementById('srv_estatus').value = 'COMPLETO';
+      state.fotosPreparadas = [];
+    }
+
+    document.getElementById('btnLimpiarForm').addEventListener('click', limpiarFormulario);
+
+    function cargarServicioEnFormulario(srv) {
+      document.getElementById('srv_id_servicio').value = srv.id_servicio || '';
+      document.getElementById('srv_fecha').value = srv.fecha || hoyISO();
+      document.getElementById('srv_turno').value = srv.turno || 'Turno Rojo';
+      document.getElementById('srv_area').value = srv.area_cecom || 'Prehospitalaria';
+      document.getElementById('srv_tipo').value = srv.tipo_servicio || '';
+      document.getElementById('srv_estatus').value = srv.estatus_revision || 'COMPLETO';
+      document.getElementById('srv_h_llamada').value = srv.hora_llamada || '';
+      document.getElementById('srv_h_salida').value = srv.hora_salida || '';
+      document.getElementById('srv_h_llegada').value = srv.hora_llegada || '';
+      document.getElementById('srv_h_retorno').value = srv.hora_retorno || '';
+      document.getElementById('srv_ubicacion').value = srv.ubicacion_lugar || '';
+      document.getElementById('srv_medio').value = srv.medio_reporte || 'Línea directa / Cabina';
+      document.getElementById('srv_quien_reporta').value = srv.quien_reporta || '';
+      document.getElementById('srv_telefono').value = srv.telefono_contacto || '';
+      document.getElementById('srv_motivo').value = srv.motivo_reporte || '';
+      document.getElementById('srv_unidad').value = srv.unidad_personal || '';
+      document.getElementById('srv_paciente').value = srv.paciente_afectaciones || '';
+      document.getElementById('srv_narracion').value = srv.narracion_servicio || '';
+      document.getElementById('srv_capturo').value = srv.capturo || '';
+
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelector('[data-tab="tab-captura"]').classList.add('active');
+      document.getElementById('tab-captura').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCabina() {
+      const fecha = document.getElementById('cab_fecha').value || hoyISO();
+      const turno = document.getElementById('cab_turno').value;
+      const idParte = fecha + '_' + turno.replace(/\s+/g, '_');
+
+      const parteExistente = state.partes.find(p => p.id_parte === idParte);
+      if (parteExistente) {
+        if (!document.getElementById('cab_operador').value) {
+          document.getElementById('cab_operador').value = parteExistente.radio_operador || '';
+        }
+        if (!document.getElementById('cab_estado_fuerza').value) {
+          document.getElementById('cab_estado_fuerza').value = parteExistente.estado_fuerza || '';
+        }
+      }
+
+      const filtrados = state.servicios.filter(s => s.id_parte === idParte);
+      document.getElementById('cabContador').textContent = filtrados.length + ' servicio(s)';
+      const cont = document.getElementById('listaServiciosCabina');
+      cont.innerHTML = '';
+
+      if (filtrados.length === 0) {
+        cont.innerHTML = '<p class="muted">No hay servicios registrados para ' + fecha + ' en ' + turno + '.</p>';
+        return;
+      }
+
+      filtrados.forEach(s => {
+        const div = document.createElement('div');
+        div.className = 'service-item';
+        const turnoBadge = s.turno === 'Turno Azul' ? 'badge-azul' : 'badge-rojo';
+        const estBadge = s.estatus_revision === 'EN_PROCESO' ? 'badge-warn' : 'badge-ok';
+
+        div.innerHTML = `
+          <div class="service-top">
+            <div>
+              <strong>${s.id_servicio}</strong> · <span class="badge ${turnoBadge}">${s.turno}</span> · <span class="badge ${estBadge}">${s.estatus_revision}</span>
+            </div>
+            <button type="button" class="btn-secondary btn-small" onclick='editarServicioPorId("${s.id_servicio}")'>Editar / Completar</button>
+          </div>
+          <div><strong>${s.area_cecom} — ${s.tipo_servicio || 'Sin tipo'}</strong> | Lugar: ${s.ubicacion_lugar || ''}</div>
+          <div class="muted">Horas → Llamada: ${s.hora_llamada || '--:--'} | Salida: ${s.hora_salida || '--:--'} | Llegada: ${s.hora_llegada || '--:--'} | Retorno: ${s.hora_retorno || '--:--'}</div>
+          <div style="margin-top:6px;">${s.narracion_servicio || ''}</div>
+        `;
+        cont.appendChild(div);
+      });
+    }
+
+    window.editarServicioPorId = function(id) {
+      const srv = state.servicios.find(x => x.id_servicio === id);
+      if (srv) cargarServicioEnFormulario(srv);
+    };
+
+    document.getElementById('cab_fecha').addEventListener('change', renderCabina);
+    document.getElementById('cab_turno').addEventListener('change', renderCabina);
+    document.getElementById('btnRefrescarCabina').addEventListener('click', cargarDatos);
+
+    document.getElementById('btnEnviarRevision').addEventListener('click', async () => {
+      clearAlert();
+      const fecha = document.getElementById('cab_fecha').value || hoyISO();
+      const turno = document.getElementById('cab_turno').value;
+      const idParte = fecha + '_' + turno.replace(/\s+/g, '_');
+
+      const data = await apiPost({
+        action: 'cerrar_turno_cabina',
+        id_parte: idParte,
+        fecha,
+        turno,
+        radio_operador: document.getElementById('cab_operador').value.trim(),
+        estado_fuerza: document.getElementById('cab_estado_fuerza').value.trim()
+      });
+
+      if (data.ok) {
+        showAlert('Corte ' + idParte + ' enviado a revisión (' + data.total_servicios + ' servicios).', 'ok');
+        await cargarDatos();
+      } else {
+        showAlert(data.error || 'No se pudo enviar el corte.', 'err');
+      }
+    });
+
+    function renderRevision() {
+      const select = document.getElementById('rev_parte_select');
+      const prevVal = select.value;
+      select.innerHTML = '';
+
+      state.partes.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.id_parte;
+        opt.textContent = `${p.id_parte} (${p.turno}) — [${p.estatus}]`;
+        select.appendChild(opt);
+      });
+
+      if (prevVal && state.partes.some(p => p.id_parte === prevVal)) {
+        select.value = prevVal;
+      }
+
+      pintarDetalleRevision();
+    }
+
+    function pintarDetalleRevision() {
+      const idParte = document.getElementById('rev_parte_select').value;
+      const list = document.getElementById('revServiciosList');
+      const resBox = document.getElementById('revResultadoDoc');
+      list.innerHTML = '';
+      resBox.innerHTML = '';
+
+      if (!idParte) {
+        document.getElementById('rev_estado_fuerza').value = '';
+        list.innerHTML = '<p class="muted">No hay cortes registrados todavía.</p>';
+        return;
+      }
+
+      const parte = state.partes.find(p => p.id_parte === idParte);
+      document.getElementById('rev_estado_fuerza').value = parte ? (parte.estado_fuerza || '') : '';
+
+      if (parte && parte.url_documento) {
+        resBox.innerHTML = `<p>Documento oficial actual: <a class="doc-link" href="${parte.url_documento}" target="_blank" rel="noopener">Abrir Parte en Google Drive</a></p>`;
+      }
+
+      const srvs = state.servicios.filter(s => s.id_parte === idParte);
+      if (srvs.length === 0) {
+        list.innerHTML = '<p class="muted">Este corte no tiene servicios asociados.</p>';
+        return;
+      }
+
+      srvs.forEach(s => {
+        const div = document.createElement('div');
+        div.className = 'service-item';
+        div.innerHTML = `
+          <div class="service-top">
+            <strong>${s.id_servicio} — ${s.area_cecom}</strong>
+            <button type="button" class="btn-secondary btn-small" onclick='editarServicioPorId("${s.id_servicio}")'>Corregir en Formulario</button>
+          </div>
+          <div class="muted">Lugar: ${s.ubicacion_lugar || ''} | Horas: ${s.hora_llamada || '--:--'} / ${s.hora_salida || '--:--'} / ${s.hora_llegada || '--:--'} / ${s.hora_retorno || '--:--'}</div>
+          <div style="margin-top:6px;"><strong>Relatoría:</strong> ${s.narracion_servicio || ''}</div>
+          ${s.urls_fotos ? `<div class="muted" style="margin-top:4px;">Evidencias: ${s.urls_fotos}</div>` : ''}
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    document.getElementById('rev_parte_select').addEventListener('change', pintarDetalleRevision);
+    document.getElementById('btnRefrescarRevision').addEventListener('click', cargarDatos);
+
+    document.getElementById('btnValidarParte').addEventListener('click', async () => {
+      clearAlert();
+      const idParte = document.getElementById('rev_parte_select').value;
+      if (!idParte) {
+        showAlert('Selecciona un corte para validar.', 'err');
+        return;
+      }
+
+      const data = await apiPost({
+        action: 'validar_parte',
+        id_parte: idParte,
+        reviso_reyna: document.getElementById('rev_reviso_nombre').value.trim() || 'Reina García',
+        estado_fuerza: document.getElementById('rev_estado_fuerza').value.trim()
+      });
+
+      if (data.ok) {
+        showAlert('Parte ' + idParte + ' validado y generado en Drive.', 'ok');
+        await cargarDatos();
+        if (data.url_documento) {
+          document.getElementById('revResultadoDoc').innerHTML =
+            `<p>Nuevo documento generado: <a class="doc-link" href="${data.url_documento}" target="_blank" rel="noopener">Ver Parte Validado en Drive</a></p>`;
+        }
+      } else {
+        showAlert('Error al validar: ' + (data.error || 'Revisa el log del script'), 'err');
+      }
+    });
+
+    // Inicialización
+    document.getElementById('srv_fecha').value = hoyISO();
+    document.getElementById('cab_fecha').value = hoyISO();
+    cargarDatos();
+  </script>
+</body>
+</html>
