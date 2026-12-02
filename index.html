@@ -1,0 +1,33 @@
+============================================================
+CECOM - CENTRO DE COMANDO (CMPC-GIRyBT TONATICO)
+Prehospitalaria · Rescate · Bomberos
+============================================================
+
+1. RECURSOS Y ENLACES CONFIGURADOS
+- Hoja de cálculo (ID): 1ZsceP-rRhZvwlMcMyZf1Yo3kBHwI76e-op6YcBtbzjE
+- Carpeta Partes Validados (ID): 1O9QmIPe5zwLpO3e7fcZ9kZ5wIEEX_Ikz
+- Folder Evidencias Fotográficas (ID): 10UBySmug69xlu5q5Cd4E9HRh5sOBlX3T
+- Web App Google Apps Script (/exec):
+  https://script.google.com/macros/s/AKfycbzmMS81pEekM89UiQBDXhhS23OuIXyYZZKjRVWpdbov97ny47MefuGTWDR2zrDQarfhjw/exec
+- Repositorio GitHub:
+  pcgirybttonatico/sistema-interno-cecom
+
+2. PESTAÑAS EN GOOGLE SHEETS
+A) Partes_Turno
+   Columnas:
+   id_parte | fecha | turno | radio_operador | estado_fuerza | total_servicios | estatus | reviso_reyna | fecha_validacion | url_documento
+
+B) Servicios_CECOM
+   Columnas:
+   id_servicio | id_parte | fecha | turno | area_cecom | tipo_servicio | hora_llamada | hora_salida | hora_llegada | hora_retorno | ubicacion_lugar | medio_reporte | quien_reporta | telefono_contacto | motivo_reporte | unidad_personal | paciente_afectaciones | narracion_servicio | urls_fotos | capturo | estatus_revision
+
+3. ESTRUCTURA DEL PARTE OFICIAL (4 COLUMNAS)
+- Columna 1: Cronometría (Hora llamada, Hora salida, Hora llegada al lugar, Hora retorno a base)
+- Columna 2: Datos del lugar y reporte (Ubicación, Medio, Quien reportó, Teléfono de contacto, Qué reportó)
+- Columna 3: Narración del servicio (Área CECOM, Tipo, Unidad/Personal, Atención/Afectaciones, Relatoría)
+- Columna 4: Evidencias fotográficas (Enlaces a archivos en Drive)
+
+4. FLUJO OPERATIVO Y DE REVISIÓN
+1) Captura de servicio (Operativo / Cabina): registra el servicio en Turno Rojo o Turno Azul, marca COMPLETO o EN_PROCESO y adjunta fotos comprimidas que se suben a Drive.
+2) Corte de Radio Operador: concentra los servicios del turno, registra estado de fuerza y envía a revisión (bloqueando si hay servicios en EN_PROCESO).
+3) Revisión y validación: permite corregir detalles, aprobar el parte y generar el documento oficial en la carpeta de Partes Validados.
