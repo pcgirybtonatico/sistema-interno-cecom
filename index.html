@@ -407,9 +407,109 @@
     }
 
     .loading-overlay.show { display: flex; }
+
+    /* MODAL BIENVENIDA PROTOTIPO */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.84);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-card {
+      background: linear-gradient(165deg, #1e293b 0%, #0f172a 100%);
+      border: 2px solid var(--accent);
+      border-radius: 18px;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      animation: popIn 0.2s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .modal-card h2 {
+      font-size: 1.32rem;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+
+    .modal-list {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+    }
+
+    .modal-list li {
+      margin-left: 16px;
+      margin-bottom: 6px;
+    }
+
+    .modal-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
   </style>
 </head>
 <body>
+  <!-- VENTANA EMERGENTE DE BIENVENIDA -->
+  <div id="welcomeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="modal-card">
+      <span class="modal-badge">Versión Prototipo · CMPC-GIRyBT Tonatico</span>
+      <h2 id="welcomeTitle">Bienvenido al Sistema Interno CECOM</h2>
+      <p>Plataforma operativa del <strong>Centro de Comando</strong> (Prehospitalaria, Rescate y Bomberos) diseñada para agilizar la guardia, el relevo de turno y la integración del Parte de Novedades.</p>
+      <ul class="modal-list">
+        <li><strong>Cambio de Turno:</strong> Entrega-recepción de unidades e instalaciones, consignas persistentes entre turnos y pizarrón digital de servicios programados.</li>
+        <li><strong>Centro de Comando:</strong> Captura de servicios con cronometría y evidencias fotográficas, corte del Radio Operador y validación oficial para generar el documento en Drive.</li>
+      </ul>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary" id="btnCerrarBienvenida">Entrar al Panel Central</button>
+      </div>
+    </div>
+  </div>
+
   <div id="loading" class="loading-overlay">Sincronizando con CECOM...</div>
 
   <header>
@@ -1048,6 +1148,11 @@
       box.textContent = '';
     }
 
+    // Control ventana emergente bienvenida
+    document.getElementById('btnCerrarBienvenida').addEventListener('click', () => {
+      document.getElementById('welcomeModal').classList.add('hidden');
+    });
+
     function abrirModulo(viewId, subPanelId) {
       clearAlert();
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -1429,7 +1534,29 @@
           `).join('');
     }
 
-    // CAPTURISTA DE PARTE DE NOVEDADES
+    // CAPTURISTA DE PARTE DE NOVEDADES (ÚNICO FORMULARIO)
+    function limpiarFormularioServicio() {
+      document.getElementById('srv_id_servicio').value = '';
+      document.getElementById('srv_tipo').value = '';
+      document.getElementById('srv_h_llamada').value = '';
+      document.getElementById('srv_h_salida').value = '';
+      document.getElementById('srv_h_llegada').value = '';
+      document.getElementById('srv_h_retorno').value = '';
+      document.getElementById('srv_ubicacion').value = '';
+      document.getElementById('srv_quien_reporta').value = '';
+      document.getElementById('srv_telefono').value = '';
+      document.getElementById('srv_motivo').value = '';
+      document.getElementById('srv_unidad').value = '';
+      document.getElementById('srv_paciente').value = '';
+      document.getElementById('srv_narracion').value = '';
+      document.getElementById('srv_fotos').value = '';
+      document.getElementById('fotosPreview').innerHTML = '';
+      document.getElementById('srv_estatus').value = 'COMPLETO';
+      state.fotosServicio = [];
+    }
+
+    document.getElementById('btnLimpiarForm').addEventListener('click', limpiarFormularioServicio);
+
     document.getElementById('formServicio').addEventListener('submit', async e => {
       e.preventDefault();
       clearAlert();
@@ -1478,28 +1605,6 @@
         showAlert('Error al guardar: ' + (data.error || 'Intenta de nuevo'), 'err');
       }
     });
-
-    function limpiarFormularioServicio() {
-      document.getElementById('srv_id_servicio').value = '';
-      document.getElementById('srv_tipo').value = '';
-      document.getElementById('srv_h_llamada').value = '';
-      document.getElementById('srv_h_salida').value = '';
-      document.getElementById('srv_h_llegada').value = '';
-      document.getElementById('srv_h_retorno').value = '';
-      document.getElementById('srv_ubicacion').value = '';
-      document.getElementById('srv_quien_reporta').value = '';
-      document.getElementById('srv_telefono').value = '';
-      document.getElementById('srv_motivo').value = '';
-      document.getElementById('srv_unidad').value = '';
-      document.getElementById('srv_paciente').value = '';
-      document.getElementById('srv_narracion').value = '';
-      document.getElementById('srv_fotos').value = '';
-      document.getElementById('fotosPreview').innerHTML = '';
-      document.getElementById('srv_estatus').value = 'COMPLETO';
-      state.fotosServicio = [];
-    }
-
-    document.getElementById('btnLimpiarForm').addEventListener('click', limpiarFormularioServicio);
 
     window.editarServicioPorId = function(id) {
       const srv = state.servicios.find(x => x.id_servicio === id);
